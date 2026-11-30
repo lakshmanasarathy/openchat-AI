@@ -46,18 +46,24 @@ public class SecurityConfig {
             )
 
             .authorizeHttpRequests(auth -> auth
-                .requestMatchers(
-                	"/index.html",
-                	"/login.html",
-                	"/register.html",
-                	"/css/*",
-                	"/js/*",
-                    "/users/register",
-                    "/users/login"
-                ).permitAll()
+            			    .requestMatchers(
+            			        "/",
+            			        "/index.html",
+            			        "/login.html",
+            			        "/register.html",
+            			        "/otp.html",
+            			        "/css/**",
+            			        "/js/**",
+            			        "/images/**",
+            			        "/favicon.ico",
+            			        "/users/register",
+            			        "/users/login",
+            			        "/users/verify-otp",
+            			        "/users/resend-otp"
+            			    ).permitAll()
 
-                .anyRequest().authenticated()
-            )
+            			    .anyRequest().authenticated()
+            			)
             .addFilterBefore(
                 jwtAuthenticationFilter,
                 UsernamePasswordAuthenticationFilter.class

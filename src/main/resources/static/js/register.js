@@ -1,5 +1,4 @@
-const API_URL = "/api/auth/register";
-
+const API_URL = "http://localhost:8080/users/register";
 
 document
     .getElementById("registerForm")
@@ -67,8 +66,7 @@ document
                     );
 
 
-                const data =
-                    await response.json();
+                const data = await response.text();
 
 
                 if (!response.ok) {
@@ -101,3 +99,11 @@ document
 
         }
     );
+	
+	if (response.ok) {
+
+	    sessionStorage.setItem("otpEmail", email);
+
+	    window.location.href = "otp.html";
+
+	}
