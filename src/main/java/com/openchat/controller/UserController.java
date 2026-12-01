@@ -30,6 +30,31 @@ public class UserController {
 
         return ResponseEntity.ok(response);
     }
+    
+    @PostMapping("/verify-otp")
+    public ResponseEntity<String> verifyOtp(
+            @RequestBody OtpRequest request) {
+
+        return ResponseEntity.ok(
+                userService.verifyOtp(
+                        request.email(),
+                        request.otp()
+                )
+        );
+    }
+
+    @PostMapping("/resend-otp")
+    public ResponseEntity<String> resendOtp(
+            @RequestBody ResendOtpRequest request) {
+
+        return ResponseEntity.ok(
+                userService.resendOtp(request.email())
+        );
+    }
+
+    public record OtpRequest(String email, String otp) {}
+
+    public record ResendOtpRequest(String email) {}
 
     // Get Logged-in User Profile
     @GetMapping("/profile")

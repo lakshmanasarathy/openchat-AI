@@ -39,6 +39,12 @@ public class AuthService {
         }
 
         User user = optionalUser.get();
+        
+        if (!user.isEmailVerified()) {
+            throw new RuntimeException(
+                "Please verify your email before logging in."
+            );
+        }
 
         boolean passwordMatches =
                 passwordEncoder.matches(

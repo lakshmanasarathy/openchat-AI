@@ -2,108 +2,68 @@ const API_URL = "http://localhost:8080/users/register";
 
 document
     .getElementById("registerForm")
-    .addEventListener(
-        "submit",
-        async function (event) {
+    .addEventListener("submit", async function (event) {
 
-            event.preventDefault();
+        event.preventDefault();
 
+        const fullName = document.getElementById("fullName").value.trim();
+        const email = document.getElementById("email").value.trim();
+        const password = document.getElementById("password").value;
+        const confirmPassword = document.getElementById("confirmPassword").value;
 
-            const fullName =
-                document.getElementById("fullName")
-                    .value.trim();
+        const message = document.getElementById("message");
 
-            const email =
-                document.getElementById("email")
-                    .value.trim();
+        // Check password
+        if (password !== confirmPassword) {
+            message.textContent = "Passwords do not match.";
+            return;
+        }
 
-            const password =
-                document.getElementById("password")
-                    .value;
+        try {
 
-            const confirmPassword =
-                document.getElementById("confirmPassword")
-                    .value;
+            const response = await fetch(API_URL, {
 
+                method: "POST",
 
-            const message =
-                document.getElementById("message");
+                headers: {
+                    "Content-Type": "application/json"
+                },
 
+                body: JSON.stringify({
+                    fullName: fullName,
+                    email: email,
+                    password: password
+                })
 
-            // Check password
-            if (password !== confirmPassword) {
+            });
 
-                message.textContent =
-                    "Passwords do not match.";
+            const result = await response.text();
 
+            if (!response.ok) {
+
+                message.textContent = result || "Registration failed.";
                 return;
-            }
-
-
-            try {
-
-                const response =
-                    await fetch(
-                        API_URL,
-                        {
-                            method: "POST",
-
-                            headers: {
-                                "Content-Type":
-                                    "application/json"
-                            },
-
-                            body: JSON.stringify({
-
-                                fullName: fullName,
-
-                                email: email,
-
-                                password: password
-
-                            })
-                        }
-                    );
-
-
-                const data = await response.text();
-
-
-                if (!response.ok) {
-
-                    message.textContent =
-                        data.message ||
-                        "Registration failed.";
-
-                    return;
-                }
-
-
-                alert(
-                    "Registration successful!"
-                );
-
-
-                window.location.href =
-                    "login.html";
-
-
-            } catch (error) {
-
-                console.error(error);
-
-                message.textContent =
-                    "Unable to connect to server.";
 
             }
+
+            // Store email temporarily
+            sessionStorage.setItem("otpEmail", email);
+
+            message.textContent = "Registration successful! Redirecting to OTP verification...";
+
+            // Navigate to OTP page
+            setTimeout(() => {
+
+                window.location.href = "otp.html";
+
+            }, 1000);
+
+        } catch (error) {
+
+            console.error(error);
+
+            message.textContent = "Unable to connect to server.";
 
         }
-    );
-	
-	if (response.ok) {
 
-	    sessionStorage.setItem("otpEmail", email);
-
-	    window.location.href = "otp.html";
-
-	}
+    });

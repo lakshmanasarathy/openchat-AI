@@ -1,5 +1,4 @@
-const API_URL = "/api/auth/login";
-
+const API_URL = "http://localhost:8080/users/login";
 
 document
     .getElementById("loginForm")
