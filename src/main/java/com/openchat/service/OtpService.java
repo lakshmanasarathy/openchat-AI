@@ -24,9 +24,9 @@ public class OtpService {
         this.emailService = emailService;
     }
 
+    // Generate and send OTP
     public void generateAndSendOtp(String email) {
 
-        // Generate 6-digit OTP
         String otp = String.format("%06d", random.nextInt(1000000));
 
         // Delete previous OTP
@@ -39,10 +39,37 @@ public class OtpService {
         emailOtp.setOtp(otp);
         emailOtp.setExpiryTime(LocalDateTime.now().plusMinutes(5));
 
-        // Save OTP in MySQL
+        // Save OTP
         emailOtpRepository.save(emailOtp);
 
         // Send OTP through email
         emailService.sendOtpEmail(email, otp);
+    }
+
+    // Verify OTP
+    public String verifyOtp(String email, String otp) {
+
+        // Find OTP by email
+        EmailOtp emailOtp = emailOtpRepository.findByEmail(email)
+                .orElseThrow(() -> new RuntimeException("OTP not found. Please request a new OTP."));
+
+        // Check OTP expiration
+        if (emailOtp.getExpiryTime().isBefore(LocalDateTime.now())) {
+
+            emailOtpRepository.deleteByEmail(email);
+
+            throw new RuntimeException("OTP expired. Please request a new OTP.");
+        }
+
+        // Check OTP correctness
+        if (!emailOtp.getOtp().equals(otp)) {
+
+            throw new RuntimeException("Incorrect OTP. Please enter the correct OTP.");
+        }
+
+        // OTP is correct
+        emailOtpRepository.deleteByEmail(email);
+
+        return "Email verified successfully!";
     }
 }

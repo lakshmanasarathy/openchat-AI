@@ -35,12 +35,19 @@ public class UserController {
     public ResponseEntity<String> verifyOtp(
             @RequestBody OtpRequest request) {
 
-        return ResponseEntity.ok(
-                userService.verifyOtp(
-                        request.email(),
-                        request.otp()
-                )
-        );
+        try {
+            String response = userService.verifyOtp(
+                    request.email(),
+                    request.otp()
+            );
+
+            return ResponseEntity.ok(response);
+
+        } catch (RuntimeException e) {
+
+            return ResponseEntity.badRequest()
+                    .body(e.getMessage());
+        }
     }
 
     @PostMapping("/resend-otp")

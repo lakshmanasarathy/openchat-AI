@@ -8,100 +8,169 @@
     <title>OpenChat AI - Verify Email</title>
 
     <style>
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: Arial, sans-serif;
-        }
-
-        body {
-            min-height: 100vh;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            background: #0f172a;
-            color: white;
-        }
-
-        .container {
-            width: 380px;
-            padding: 35px;
-            background: #1e293b;
-            border-radius: 12px;
-            text-align: center;
-            box-shadow: 0 5px 25px rgba(0,0,0,0.4);
-        }
-
-        h2 {
-            margin-bottom: 15px;
-        }
-
-        p {
-            color: #cbd5e1;
-            font-size: 14px;
-            margin-bottom: 20px;
-        }
-
-        .email {
-            color: #38bdf8;
-            font-weight: bold;
-        }
-
-        input {
-            width: 100%;
-            padding: 14px;
-            margin-bottom: 20px;
-            border: none;
-            outline: none;
-            border-radius: 7px;
-            background: #334155;
-            color: white;
-            text-align: center;
-            font-size: 24px;
-            letter-spacing: 10px;
-        }
-
-        button {
-            width: 100%;
-            padding: 13px;
-            border: none;
-            border-radius: 7px;
-            background: #2563eb;
-            color: white;
-            font-size: 16px;
-            cursor: pointer;
-            margin-bottom: 12px;
-        }
-
-        button:hover {
-            background: #1d4ed8;
-        }
-
-        button:disabled {
-            opacity: 0.5;
-            cursor: not-allowed;
-        }
-
-        .resend {
-            background: #475569;
-        }
-
-        .resend:hover {
-            background: #334155;
-        }
-
-        #message {
-            margin-top: 15px;
-            font-size: 14px;
-        }
-
-        #timer {
-            margin-bottom: 20px;
-            color: #facc15;
-        }
-
+		* {
+		    margin: 0;
+		    padding: 0;
+		    box-sizing: border-box;
+		    font-family: Arial, Helvetica, sans-serif;
+		}
+		
+		body {
+		    background: #f7f7f8;
+		    color: #202123;
+		    min-height: 100vh;
+		    display: flex;
+		    align-items: center;
+		    justify-content: center;
+		}
+		
+		/* Container */
+		
+		.container {
+		    width: 100%;
+		    max-width: 400px;
+		    background: white;
+		    padding: 40px;
+		    border-radius: 12px;
+		    border: 1px solid #ddd;
+		    margin: 20px;
+		}
+		
+		/* Logo */
+		
+		.logo {
+		    width: 45px;
+		    height: 45px;
+		    margin: 0 auto 20px;
+		    background: #111;
+		    color: white;
+		    border-radius: 10px;
+		    display: flex;
+		    align-items: center;
+		    justify-content: center;
+		    font-size: 22px;
+		    font-weight: bold;
+		}
+		
+		/* Heading */
+		
+		h2 {
+		    text-align: center;
+		    font-size: 26px;
+		    font-weight: 600;
+		    margin-bottom: 10px;
+		    color: #111;
+		}
+		
+		/* Description */
+		
+		p {
+		    text-align: center;
+		    color: #777;
+		    font-size: 14px;
+		    line-height: 1.6;
+		    margin-bottom: 25px;
+		}
+		
+		.email {
+		    color: #111;
+		    font-weight: 600;
+		    word-break: break-word;
+		}
+		
+		/* OTP Input */
+		
+		input {
+		    width: 100%;
+		    padding: 15px;
+		    border: 1px solid #ccc;
+		    border-radius: 7px;
+		    outline: none;
+		    font-size: 24px;
+		    text-align: center;
+		    letter-spacing: 10px;
+		    margin-bottom: 20px;
+		    background: #fff;
+		    color: #111;
+		}
+		
+		input:focus {
+		    border-color: #777;
+		    box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.05);
+		}
+		
+		/* Timer */
+		
+		#timer {
+		    text-align: center;
+		    font-size: 13px;
+		    color: #777;
+		    margin-bottom: 20px;
+		}
+		
+		/* Buttons */
+		
+		button {
+		    width: 100%;
+		    padding: 13px;
+		    background: #111;
+		    color: white;
+		    border: none;
+		    border-radius: 7px;
+		    cursor: pointer;
+		    font-size: 15px;
+		    margin-top: 5px;
+		    transition: background 0.2s ease;
+		}
+		
+		button:hover {
+		    background: #333;
+		}
+		
+		button:disabled {
+		    background: #777;
+		    cursor: not-allowed;
+		    opacity: 0.6;
+		}
+		
+		/* Resend Button */
+		
+		.resend {
+		    background: #fff;
+		    color: #111;
+		    border: 1px solid #ccc;
+		    margin-top: 12px;
+		}
+		
+		.resend:hover {
+		    background: #f1f1f1;
+		}
+		
+		/* Message */
+		
+		#message {
+		    text-align: center;
+		    margin-top: 15px;
+		    font-size: 13px;
+		    line-height: 1.5;
+		}
+		
+		/* Mobile */
+		
+		/* Mobile */
+		@media (max-width: 480px) {
+		    .container {
+		        padding: 30px 25px;
+		    }
+		
+		    h2 {
+		        font-size: 23px;
+		    }
+		
+		    input {
+		        letter-spacing: 7px;
+		    }
+		}
     </style>
 
 </head>
