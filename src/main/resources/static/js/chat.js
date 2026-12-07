@@ -60,27 +60,38 @@ async function sendMessage() {
 
     try {
 
-        const response =
-            await fetch(API_URL, {
+		const token = localStorage.getItem("token");
 
-                method: "POST",
+		if (!token) {
+		    window.location.href = "login.html";
+		    return;
+		}
 
-                headers: {
-                    "Content-Type": "application/json"
-                },
+		const response =
+		    await fetch(API_URL, {
 
-                body: JSON.stringify({
-                    message: message
-                })
+		        method: "POST",
 
-            });
+		        headers: {
+		            "Content-Type": "application/json",
+		            "Authorization": `Bearer ${token}`
+		        },
+
+		        body: JSON.stringify({
+		            message: message
+		        })
+
+		    });
 
 
-        if (!response.ok) {
-            throw new Error(
-                "Server error"
-            );
-        }
+			if (!response.ok) {
+			    const errorText = await response.text();
+
+			    console.error("HTTP Status:", response.status);
+			    console.error("Error Response:", errorText);
+
+			    throw new Error("Server error: " + response.status);
+			}
 
 
         const data =
