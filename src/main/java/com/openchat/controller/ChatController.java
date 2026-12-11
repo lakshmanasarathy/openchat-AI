@@ -28,4 +28,6 @@ public class ChatController {
     public record ChatRequest(String message) {}
 
     public record ChatResponse(String reply) {}
+    
+    
 }
