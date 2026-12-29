@@ -32,7 +32,6 @@ public class UserService {
         this.emailService = emailService;
     }
 
-    // Register User
     public String registerUser(RegisterRequest request) {
 
         if (userRepository.existsByEmail(request.getEmail())) {
@@ -53,13 +52,11 @@ public class UserService {
 
         userRepository.save(user);
 
-        // Generate 6-digit OTP
         String otp = String.format(
                 "%06d",
                 new Random().nextInt(1000000)
         );
 
-        // Save OTP in database
         EmailOtp emailOtp = new EmailOtp();
 
         emailOtp.setEmail(request.getEmail());
@@ -71,7 +68,6 @@ public class UserService {
         emailOtpRepository.deleteByEmail(request.getEmail());
         emailOtpRepository.save(emailOtp);
 
-        // Send OTP email
         emailService.sendOtpEmail(
                 request.getEmail(),
                 otp
@@ -80,7 +76,6 @@ public class UserService {
         return "User registered successfully. OTP sent to your email.";
     }
 
-    // Verify OTP
     public String verifyOtp(String email, String otp) {
 
         EmailOtp emailOtp = emailOtpRepository
@@ -108,7 +103,6 @@ public class UserService {
         return "Email verified successfully!";
     }
 
-    // Resend OTP
     public String resendOtp(String email) {
 
         User user = getUserByEmail(email);
@@ -138,7 +132,6 @@ public class UserService {
         return "New OTP sent successfully!";
     }
 
-    // Get User by Email
     public User getUserByEmail(String email) {
 
         return userRepository.findByEmail(email)

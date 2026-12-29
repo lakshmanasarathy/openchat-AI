@@ -22,7 +22,6 @@ public class JwtService {
     @Value("${jwt.expiration}")
     private long expiration;
 
-    // Generate signing key
     private SecretKey getSigningKey() {
 
         byte[] keyBytes = Decoders.BASE64.decode(secretKey);
@@ -30,7 +29,6 @@ public class JwtService {
         return Keys.hmacShaKeyFor(keyBytes);
     }
 
-    // Generate JWT token
     public String generateToken(String email) {
 
         return Jwts.builder()
@@ -41,13 +39,11 @@ public class JwtService {
                 .compact();
     }
 
-    // Extract email from JWT token
     public String extractUsername(String token) {
 
         return extractAllClaims(token).getSubject();
     }
 
-    // Extract all claims from JWT token
     private Claims extractAllClaims(String token) {
 
         return Jwts.parser()
@@ -57,22 +53,20 @@ public class JwtService {
                 .getPayload();
     }
 
-    // Validate JWT token
     public boolean isTokenValid(String token, String email) {
 
         try {
 
             Claims claims = extractAllClaims(token);
-
             String tokenEmail = claims.getSubject();
-
             Date expirationDate = claims.getExpiration();
 
             return tokenEmail.equals(email)
                     && expirationDate.after(new Date());
 
-        } catch (JwtException | IllegalArgumentException e) {
-
+        } 
+        
+        catch (JwtException | IllegalArgumentException e) {
             return false;
         }
     }

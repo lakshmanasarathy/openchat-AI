@@ -63,7 +63,6 @@ public class UserController {
 
     public record ResendOtpRequest(String email) {}
 
-    // Get Logged-in User Profile
     @GetMapping("/profile")
     public ResponseEntity<?> getProfile(Authentication authentication) {
 
@@ -87,7 +86,6 @@ public class UserController {
         );
     }
 
-    // Safe response class for profile
     public record UserProfileResponse(
             Long id,
             String fullName,

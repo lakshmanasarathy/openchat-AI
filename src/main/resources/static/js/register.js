@@ -1,4 +1,4 @@
-const API_URL = "http://localhost:8080/users/register";
+const API_URL = "http://localhost:8081/users/register";
 
 document
     .getElementById("registerForm")
